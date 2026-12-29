@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="nl">
 <head>
@@ -8,33 +9,66 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     :root{--navy:#102a43;--blue:#1769aa;--teal:#087f8c;--bg:#f3f6fa;--card:#fff;--muted:#607386;--line:#dce4ec;--green:#16794b}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182b3a;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#182b3a;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
     header{background:linear-gradient(115deg,#102a43,#1769aa);color:#fff;padding:22px max(18px,calc((100vw - 1200px)/2))}
-    .brand{font-size:25px;font-weight:800;letter-spacing:-.5px}.tagline{opacity:.86;margin-top:3px}
+    .brand{font-size:25px;font-weight:800;letter-spacing:-.5px}
+    .tagline{opacity:.86;margin-top:3px}
     main{max-width:1200px;margin:22px auto;padding:0 16px}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .tab{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
     .tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
     .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:16px;box-shadow:0 3px 14px #18344d0a}
-    h1{font-size:23px;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}
+    h1{font-size:23px;margin:0 0 5px}
+    h2{font-size:18px;margin:0 0 12px}
+    .muted{color:var(--muted)}
     .controls{display:grid;grid-template-columns:minmax(180px,2fr) minmax(110px,1fr) minmax(120px,1fr) auto;gap:10px;align-items:end}
-    label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}input,select{width:100%;padding:11px 12px;border:1px solid #cbd6e0;border-radius:10px;background:#fff;color:#182b3a;font:inherit}
+    label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}
+    input,select{width:100%;padding:11px 12px;border:1px solid #cbd6e0;border-radius:10px;background:#fff;color:#182b3a;font:inherit}
     button.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 17px;font:700 14px system-ui;cursor:pointer;min-height:44px}
     button.secondary{background:#eaf1f7;color:var(--navy);border:1px solid #d3e0eb;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}
-    button:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    button:disabled{opacity:.55;cursor:wait}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
     #map{height:440px;border-radius:14px;border:1px solid var(--line);z-index:1}
     .status{padding:10px 12px;background:#edf5fb;border-radius:10px;color:#23445d;margin:12px 0;font-size:14px}
-    .results{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
-    .result strong{display:block}.price{font-size:19px;font-weight:800;color:var(--green)}.pill{display:inline-block;background:#e8f5ee;color:#17633e;border-radius:30px;padding:2px 8px;font-size:12px;font-weight:700;margin:5px 4px 0 0}
-    .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}.small{font-size:12px}
+    .results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .result{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+    .result strong{display:block}
+    .price{font-size:19px;font-weight:800;color:var(--green)}
+    .pill{display:inline-block;background:#e8f5ee;color:#17633e;border-radius:30px;padding:2px 8px;font-size:12px;font-weight:700;margin:5px 4px 0 0}
+    .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}
+    .small{font-size:12px}
     .notice{border-left:4px solid #d59b27;background:#fff8e8;padding:12px 14px;border-radius:8px;color:#5d4a20;font-size:13px;margin-top:12px}
-    .hidden{display:none!important}.footer{color:var(--muted);font-size:12px;padding:14px 2px 30px}
+    .hidden{display:none!important}
+    .footer{color:var(--muted);font-size:12px;padding:14px 2px 30px}
+    .reportbox{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;margin-top:14px}
+    .state-free{background:#e8f5ee;color:#17633e}
+    .state-paid{background:#fff3dc;color:#805400}
+    .state-broken{background:#fdeaea;color:#9b2424}
+    .state-unknown{background:#edf1f5;color:#536273}
+    .fuelaverages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+    .average{background:#f2f7fb;border:1px solid var(--line);border-radius:12px;padding:12px}
+    .average b{display:block;font-size:20px;color:var(--green)}
     .formrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end}
-    a{color:var(--blue)}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd6e0;border-radius:12px}
-    @media(max-width:760px){.controls,.formrow{grid-template-columns:1fr 1fr}.controls .wide,.formrow .wide{grid-column:1/-1}#map{height:360px}.results{grid-template-columns:1fr}.brand{font-size:22px}}
+    a{color:var(--blue)}
+    .empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd6e0;border-radius:12px}
+    @media(max-width:760px){
+      .reportbox,.fuelaverages{grid-template-columns:1fr 1fr}
+      .controls,.formrow{grid-template-columns:1fr 1fr}
+      .controls .wide,.formrow .wide{grid-column:1/-1}
+      #map{height:360px}
+      .results{grid-template-columns:1fr}
+      .brand{font-size:22px}
+    }
   </style>
 </head>
 <body>
-<header><div class="brand">🚗 AutoVoordeel</div><div class="tagline">Vind voorzieningen en vergelijk voordelig tanken in Nederland</div></header>
+
+<header>
+  <div class="brand">🚗 AutoVoordeel</div>
+  <div class="tagline">Vind voorzieningen en vergelijk voordelig tanken in Nederland</div>
+</header>
+
 <main>
   <div class="tabs">
     <button class="tab active" data-tab="air">Gratis banden oppompen</button>
@@ -44,172 +78,765 @@
   <section class="panel">
     <h1 id="sectionTitle">Gratis bandenpompen zoeken</h1>
     <p class="muted" id="sectionDesc">Zoek in een plaats of postcode en stel zelf de maximale zoekafstand in.</p>
+
     <div class="controls">
-      <div class="wide"><label for="place">Plaats of postcode</label><input id="place" value="Drogteropslagen" placeholder="Bijv. Hoogeveen of 7901"></div>
-      <div><label for="radius">Reikwijdte</label><select id="radius"><option value="5">5 km</option><option value="10">10 km</option><option value="15" selected>15 km</option><option value="25">25 km</option><option value="50">50 km</option><option value="75">75 km</option><option value="100">100 km</option></select></div>
-      <div id="fuelFilterWrap" class="hidden"><label for="fuelType">Brandstof</label><select id="fuelType"><option value="all">Alle</option><option value="e10">Euro 95 (E10)</option><option value="diesel">Diesel</option></select></div>
+      <div class="wide">
+        <label for="place">Plaats of postcode</label>
+        <input id="place" value="Drogteropslagen" placeholder="Bijv. Hoogeveen of 7901">
+      </div>
+
+      <div>
+        <label for="radius">Reikwijdte</label>
+        <select id="radius">
+          <option value="5">5 km</option>
+          <option value="10">10 km</option>
+          <option value="15" selected>15 km</option>
+          <option value="25">25 km</option>
+          <option value="50">50 km</option>
+          <option value="75">75 km</option>
+          <option value="100">100 km</option>
+        </select>
+      </div>
+
+      <div id="fuelFilterWrap" class="hidden">
+        <label for="fuelType">Brandstof</label>
+        <select id="fuelType">
+          <option value="all">Alle</option>
+          <option value="e10">Euro 95 (E10)</option>
+          <option value="diesel">Diesel</option>
+        </select>
+      </div>
+
       <button class="primary" id="searchBtn">Zoeken</button>
     </div>
+
     <div class="actions">
       <button class="secondary" id="locateBtn">◎ Gebruik mijn locatie</button>
       <button class="secondary" id="resetBtn">Zoekgebied herstellen</button>
     </div>
+
     <div class="status" id="status" role="status">Vul een plaats of postcode in en druk op Zoeken.</div>
+
     <div id="map" aria-label="Kaart met gevonden locaties"></div>
-    <div class="listhead"><h2 id="listTitle">Gevonden bandenpompen</h2><span class="muted small" id="count"></span></div>
-    <div id="results" class="results"><div class="empty">Nog geen zoekresultaten.</div></div>
-    <div class="notice" id="dataNotice">Let op: OpenStreetMap bevat niet van iedere locatie informatie over een bandenpomp of de kosten. Een locatie wordt alleen als gratis aangeduid wanneer dat uit de bron of een gecontroleerde melding blijkt. Controleer dit ter plaatse.</div>
+
+    <div class="listhead">
+      <h2 id="listTitle">Gevonden bandenpompen</h2>
+      <span class="muted small" id="count"></span>
+    </div>
+
+    <div id="results" class="results">
+      <div class="empty">Nog geen zoekresultaten.</div>
+    </div>
+
+    <div class="panel" id="airReportPanel">
+      <h2>Geef de status van een bandenpomp door</h2>
+      <p class="muted small">Meld of een pomp gratis, betaald of defect is. Meldingen worden in deze prototypeversie alleen op dit apparaat opgeslagen.</p>
+
+      <div class="reportbox">
+        <div>
+          <label for="airStation">Tankstation / locatie</label>
+          <input id="airStation" placeholder="Naam van het tankstation">
+        </div>
+
+        <div>
+          <label for="airStatus">Status</label>
+          <select id="airStatus">
+            <option value="free">Gratis</option>
+            <option value="paid">Betaald</option>
+            <option value="broken">Defect</option>
+            <option value="unknown">Onbekend</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="airCost">Kosten (€), indien betaald</label>
+          <input id="airCost" type="number" min="0" step="0.10" placeholder="Bijv. 1.00">
+        </div>
+
+        <button class="primary" id="saveAirReport">Melding opslaan</button>
+      </div>
+
+      <div id="airReports" class="small muted" style="margin-top:10px">Nog geen eigen meldingen.</div>
+    </div>
+
+    <div class="notice" id="dataNotice">
+      Status wordt alleen als gratis, betaald of defect getoond wanneer OpenStreetMap-data of een gebruikersmelding dit aangeeft. Controleer een melding ter plaatse; gebruikersmeldingen zijn niet onafhankelijk geverifieerd.
+    </div>
   </section>
 
   <section class="panel" id="pricePanel">
-    <h2>Brandstofprijs toevoegen of bijwerken</h2>
+    <h2>Landelijke actuele brandstofprijzen</h2>
+    <p class="muted small">Gemiddelde Nederlandse pompprijzen. Dit zijn landelijke gemiddelden, geen prijzen van het individuele tankstation.</p>
+
+    <div id="fuelAverages" class="fuelaverages">
+      <div class="average">Euro 95 (E10)<b>Ophalen…</b></div>
+      <div class="average">Diesel<b>Ophalen…</b></div>
+      <div class="average">LPG<b>Ophalen…</b></div>
+    </div>
+
+    <div class="muted small" id="fuelAverageSource">Bron en peildatum worden bij de gegevens getoond.</div>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+
+    <h2>Prijs per tankstation toevoegen of bijwerken</h2>
     <p class="muted small">Help de prijsvergelijking verbeteren. In deze eerste versie worden meldingen lokaal in deze browser bewaard; ze zijn nog niet zichtbaar voor andere bezoekers.</p>
+
     <div class="formrow">
-      <div class="wide"><label for="stationName">Naam tankstation</label><input id="stationName" placeholder="Naam en plaats van het station"></div>
-      <div><label for="stationFuel">Brandstof</label><select id="stationFuel"><option value="e10">Euro 95 (E10)</option><option value="diesel">Diesel</option></select></div>
-      <div><label for="stationPrice">Prijs per liter (€)</label><input id="stationPrice" type="number" min="0.5" max="5" step="0.001" placeholder="1.899"></div>
+      <div class="wide">
+        <label for="stationName">Naam tankstation</label>
+        <input id="stationName" placeholder="Naam en plaats van het station">
+      </div>
+
+      <div>
+        <label for="stationFuel">Brandstof</label>
+        <select id="stationFuel">
+          <option value="e10">Euro 95 (E10)</option>
+          <option value="diesel">Diesel</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="stationPrice">Prijs per liter (€)</label>
+        <input id="stationPrice" type="number" min="0.5" max="5" step="0.001" placeholder="1.899">
+      </div>
+
       <button class="primary" id="savePrice">Prijs opslaan</button>
     </div>
-    <div class="notice">Belangrijk: betrouwbare, actuele prijzen per afzonderlijk tankstation zijn niet overal vrij beschikbaar. Deze pagina verzint daarom geen prijzen. Prijzen uit meldingen krijgen een datum/tijd en moeten nog door een centrale database en controlesysteem worden gedeeld.</div>
+
+    <div class="notice">
+      Let op: landelijke gemiddelden worden automatisch opgehaald. Actuele prijzen per afzonderlijk tankstation zijn niet via een gratis, openbare landelijke live-feed beschikbaar. Die prijzen kunnen hier handmatig worden gemeld en worden in deze prototypeversie alleen lokaal bewaard.
+    </div>
   </section>
 
   <div class="footer">
     Gegevenskaart: © OpenStreetMap-bijdragers. Kaart via Leaflet. Locatiegegevens worden opgehaald via openbare OpenStreetMap/Nominatim- en Overpass-diensten. Gebruik volgens hun gebruiksvoorwaarden en fair-use-limieten.
-    <br>Brandstofprijzen zijn alleen vergelijkbaar als bron, tijdstip en brandstofsoort bekend zijn. Dit prototype is geen officiële prijsfeed.
+    <br>
+    Brandstofprijzen zijn alleen vergelijkbaar als bron, tijdstip en brandstofsoort bekend zijn. Dit prototype is geen officiële prijsfeed.
   </div>
 </main>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script>
 (() => {
   const $ = id => document.getElementById(id);
+
   const map = L.map('map').setView([52.7,6.4],9);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap-bijdragers'}).addTo(map);
-  let markers=L.layerGroup().addTo(map), currentTab='air', center={lat:52.7,lon:6.4}, lastFeatures=[];
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'© OpenStreetMap-bijdragers'
+  }).addTo(map);
+
+  let markers=L.layerGroup().addTo(map);
+  let currentTab='air';
+  let center={lat:52.7,lon:6.4};
+  let lastFeatures=[];
+
   const priceKey='autovoordeel_price_reports_v1';
-  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function status(msg){$('status').textContent=msg}
+  const airKey='autovoordeel_air_reports_v1';
+
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+
+  function status(msg){
+    $('status').textContent=msg;
+  }
+
   function setTab(tab){
     currentTab=tab;
-    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+
+    document.querySelectorAll('.tab').forEach(b=>
+      b.classList.toggle('active',b.dataset.tab===tab)
+    );
+
     const air=tab==='air';
-    $('sectionTitle').textContent=air?'Gratis bandenpompen zoeken':'Tankstations en brandstofprijzen vergelijken';
-    $('sectionDesc').textContent=air?'Zoek in een plaats of postcode en stel zelf de maximale zoekafstand in.':'Zoek tankstations binnen jouw gekozen afstand. Sorteer bekende Euro 95- en dieselprijzen van laag naar hoog.';
-    $('listTitle').textContent=air?'Gevonden bandenpompen':'Tankstations in het zoekgebied';
+
+    $('sectionTitle').textContent=air
+      ?'Gratis bandenpompen zoeken'
+      :'Tankstations en brandstofprijzen vergelijken';
+
+    $('sectionDesc').textContent=air
+      ?'Zoek in een plaats of postcode en stel zelf de maximale zoekafstand in.'
+      :'Zoek tankstations binnen jouw gekozen afstand. Sorteer bekende Euro 95- en dieselprijzen van laag naar hoog.';
+
+    $('listTitle').textContent=air
+      ?'Gevonden bandenpompen'
+      :'Tankstations in het zoekgebied';
+
     $('fuelFilterWrap').classList.toggle('hidden',air);
-    $('dataNotice').textContent=air?'Let op: OpenStreetMap bevat niet van iedere locatie informatie over een bandenpomp of de kosten. Een locatie wordt alleen als gratis aangeduid wanneer dat uit de bron of een gecontroleerde melding blijkt. Controleer dit ter plaatse.':'Tankstationlocaties komen uit OpenStreetMap. Prijzen per station zijn niet standaard beschikbaar in open kaartdata; ontbrekende prijzen blijven leeg en worden niet geschat. Controleer prijs en actualiteit bij de aanbieder.';
+
+    $('dataNotice').textContent=air
+      ?'Let op: OpenStreetMap bevat niet van iedere locatie informatie over een bandenpomp of de kosten. Een locatie wordt alleen als gratis aangeduid wanneer dat uit de bron of een gecontroleerde melding blijkt. Controleer dit ter plaatse.'
+      :'Tankstationlocaties komen uit OpenStreetMap. Prijzen per station zijn niet standaard beschikbaar in open kaartdata; ontbrekende prijzen blijven leeg en worden niet geschat. Controleer prijs en actualiteit bij de aanbieder.';
+
     $('pricePanel').classList.toggle('hidden',air);
+
     if(lastFeatures.length) render(lastFeatures);
   }
-  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+
+  document.querySelectorAll('.tab').forEach(b=>
+    b.addEventListener('click',()=>setTab(b.dataset.tab))
+  );
+
   async function geocode(q){
     const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q+', Nederland');
+
     const r=await fetch(u,{headers:{'Accept-Language':'nl'}});
+
     if(!r.ok) throw Error('Plaats zoeken is tijdelijk niet beschikbaar.');
-    const d=await r.json(); if(!d.length) throw Error('Plaats of postcode niet gevonden.');
-    return {lat:+d[0].lat,lon:+d[0].lon,label:d[0].display_name};
+
+    const d=await r.json();
+
+    if(!d.length) throw Error('Plaats of postcode niet gevonden.');
+
+    return {
+      lat:+d[0].lat,
+      lon:+d[0].lon,
+      label:d[0].display_name
+    };
   }
+
   function overpassQuery(lat,lon,meters,tab){
-    if(tab==='air') return `[out:json][timeout:35];(node(around:${meters},${lat},${lon})["amenity"="fuel"];way(around:${meters},${lat},${lon})["amenity"="fuel"];relation(around:${meters},${lat},${lon})["amenity"="fuel"];node(around:${meters},${lat},${lon})["compressed_air"];way(around:${meters},${lat},${lon})["compressed_air"];);out center tags;`;
-    return `[out:json][timeout:35];(node(around:${meters},${lat},${lon})["amenity"="fuel"];way(around:${meters},${lat},${lon})["amenity"="fuel"];relation(around:${meters},${lat},${lon})["amenity"="fuel"];);out center tags;`;
+    if(tab==='air'){
+      return `[out:json][timeout:35];
+      (
+        node(around:${meters},${lat},${lon})["amenity"="fuel"];
+        way(around:${meters},${lat},${lon})["amenity"="fuel"];
+        relation(around:${meters},${lat},${lon})["amenity"="fuel"];
+        node(around:${meters},${lat},${lon})["compressed_air"];
+        way(around:${meters},${lat},${lon})["compressed_air"];
+      );
+      out center tags;`;
+    }
+
+    return `[out:json][timeout:35];
+    (
+      node(around:${meters},${lat},${lon})["amenity"="fuel"];
+      way(around:${meters},${lat},${lon})["amenity"="fuel"];
+      relation(around:${meters},${lat},${lon})["amenity"="fuel"];
+    );
+    out center tags;`;
   }
+
   async function fetchOverpass(lat,lon,meters,tab){
     const query=overpassQuery(lat,lon,meters,tab);
-    const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+
+    const endpoints=[
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter'
+    ];
+
     let last;
+
     for(const endpoint of endpoints){
       try{
-        const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(query)});
+        const r=await fetch(endpoint,{
+          method:'POST',
+          headers:{'Content-Type':'application/x-www-form-urlencoded'},
+          body:'data='+encodeURIComponent(query)
+        });
+
         if(!r.ok) throw Error('Kaartgegevens tijdelijk niet bereikbaar ('+r.status+').');
+
         return await r.json();
-      }catch(e){last=e}
+      }catch(e){
+        last=e;
+      }
     }
+
     throw last||Error('Kaartgegevens niet bereikbaar.');
   }
-  function coords(el){return {lat:el.lat??el.center?.lat,lon:el.lon??el.center?.lon}}
-  function isAir(tags){return ['yes','designated','customers','public'].includes(String(tags.compressed_air||tags.air||'').toLowerCase()) || /air|lucht|compressor/i.test((tags.description||'')+' '+(tags.name||''))}
-  function freeAir(tags){
-    const s=[tags.fee,tags['compressed_air:fee'],tags.description,tags.note].filter(Boolean).join(' ').toLowerCase();
-    return tags.fee==='no'||/gratis|free of charge|free air|free compressor/i.test(s);
+
+  function coords(el){
+    return {
+      lat:el.lat??el.center?.lat,
+      lon:el.lon??el.center?.lon
+    };
   }
+
+  function isAir(tags){
+    return ['yes','designated','customers','public'].includes(
+      String(tags.compressed_air||tags.air||'').toLowerCase()
+    ) || /air|lucht|compressor/i.test(
+      (tags.description||'')+' '+(tags.name||'')
+    );
+  }
+
+  function freeAir(tags){
+    const s=[
+      tags.fee,
+      tags['compressed_air:fee'],
+      tags.description,
+      tags.note
+    ].filter(Boolean).join(' ').toLowerCase();
+
+    return tags.fee==='no'||
+      /gratis|free of charge|free air|free compressor/i.test(s);
+  }
+
   function normalize(data,tab){
-    const seen=new Set(),arr=[];
+    const seen=new Set();
+    const arr=[];
+
     for(const el of (data.elements||[])){
-      const p=coords(el),t=el.tags||{}; if(!p.lat||!p.lon)continue;
-      const key=(t.name||'')+'|'+p.lat.toFixed(5)+'|'+p.lon.toFixed(5);if(seen.has(key))continue;seen.add(key);
-      if(tab==='air' && !(t.amenity==='fuel' || t.compressed_air || t.air))continue;
-      arr.push({id:el.id,lat:p.lat,lon:p.lon,name:t.name||t.brand||'Tankstation / voorziening',brand:t.brand||'',operator:t.operator||'',address:[t['addr:street'],t['addr:housenumber'],t['addr:postcode'],t['addr:city']].filter(Boolean).join(' '),tags:t,air:isAir(t),free:freeAir(t),e10:t['fuel:e10']==='yes'||t['fuel:octane_95']==='yes'||t['fuel:diesel']!==undefined,diesel:t['fuel:diesel']==='yes',prices:{}});
+      const p=coords(el);
+      const t=el.tags||{};
+
+      if(!p.lat||!p.lon)continue;
+
+      const key=(t.name||'')+'|'+p.lat.toFixed(5)+'|'+p.lon.toFixed(5);
+
+      if(seen.has(key))continue;
+      seen.add(key);
+
+      if(tab==='air' && !(t.amenity==='fuel'||t.compressed_air||t.air))continue;
+
+      arr.push({
+        id:el.id,
+        lat:p.lat,
+        lon:p.lon,
+        name:t.name||t.brand||'Tankstation / voorziening',
+        brand:t.brand||'',
+        operator:t.operator||'',
+        address:[
+          t['addr:street'],
+          t['addr:housenumber'],
+          t['addr:postcode'],
+          t['addr:city']
+        ].filter(Boolean).join(' '),
+        tags:t,
+        air:isAir(t),
+        free:freeAir(t),
+        e10:t['fuel:e10']==='yes'||
+            t['fuel:octane_95']==='yes'||
+            t['fuel:diesel']!==undefined,
+        diesel:t['fuel:diesel']==='yes',
+        prices:{}
+      });
     }
+
     return arr;
   }
-  function readPrices(){try{return JSON.parse(localStorage.getItem(priceKey)||'[]')}catch{return []}}
-  function distanceKm(a,b){const R=6371,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lon-a.lon)*Math.PI/180;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+
+  function readPrices(){
+    try{
+      return JSON.parse(localStorage.getItem(priceKey)||'[]');
+    }catch{
+      return [];
+    }
+  }
+
+  function readAirReports(){
+    try{
+      return JSON.parse(localStorage.getItem(airKey)||'[]');
+    }catch{
+      return [];
+    }
+  }
+
+  const airLabels={
+    free:'Gratis',
+    paid:'Betaald',
+    broken:'Defect',
+    unknown:'Onbekend'
+  };
+
+  function airStatusFor(x){
+    const reports=readAirReports()
+      .filter(r=>r.name.toLowerCase()===x.name.toLowerCase())
+      .sort((a,b)=>b.time-a.time);
+
+    if(reports.length)return reports[0];
+
+    if(x.tags.fee==='no'||x.tags['compressed_air:fee']==='no'){
+      return {status:'free',source:'OpenStreetMap'};
+    }
+
+    if(x.tags.fee==='yes'||x.tags['compressed_air:fee']==='yes'){
+      return {status:'paid',source:'OpenStreetMap'};
+    }
+
+    return {
+      status:'unknown',
+      source:'Geen gecontroleerde informatie'
+    };
+  }
+
+  function showAirReports(){
+    const reports=readAirReports().sort((a,b)=>b.time-a.time);
+
+    $('airReports').innerHTML=reports.length
+      ?reports.slice(0,8).map(r=>
+        `${esc(r.name)} — <b>${airLabels[r.status]}</b>`+
+        `${r.status==='paid'&&r.cost!==null?' (€ '+Number(r.cost).toFixed(2)+')':''}`+
+        ` <span class="muted">· ${new Date(r.time).toLocaleString('nl-NL')}</span>`
+      ).join('<br>')
+      :'Nog geen eigen meldingen.';
+  }
+
+  async function loadFuelAverages(){
+    const box=$('fuelAverages');
+
+    try{
+      const response=await fetch(
+        'https://www.actuelebenzineprijs.nl/v1/fuel/prices'
+      );
+
+      if(!response.ok)throw Error('Prijsbron tijdelijk niet bereikbaar');
+
+      const data=await response.json();
+
+      const rows=Array.isArray(data)
+        ?data
+        :(data.prices||data.data||data.fuels||[]);
+
+      const find=(keys)=>rows.find(r=>
+        keys.includes(String(
+          r.fuel||r.type||r.name||r.product||''
+        ).toLowerCase())
+      );
+
+      const pick=(r)=>r&&(
+        r.price??r.average??r.average_price??r.price_per_litre??r.value
+      );
+
+      const e=find(['euro95','euro 95','e10','petrol','gasoline']);
+      const d=find(['diesel','b7']);
+      const l=find(['lpg']);
+
+      const fmt=v=>v==null
+        ?'Niet beschikbaar'
+        :'€ '+Number(v).toFixed(3)+'/L';
+
+      if(!e&&!d&&!l)throw Error('Onverwacht antwoord van prijsbron');
+
+      box.innerHTML=[
+        ['Euro 95 (E10)',pick(e)],
+        ['Diesel',pick(d)],
+        ['LPG',pick(l)]
+      ].map(([n,v])=>
+        `<div class="average">${n}<b>${fmt(v)}</b></div>`
+      ).join('');
+
+      $('fuelAverageSource').textContent=
+        'Bron: Actuele Benzineprijs API (CBS-gemiddelden). Controleer de peildatum via de bron.';
+
+    }catch(err){
+      box.innerHTML=[
+        'Euro 95 (E10)',
+        'Diesel',
+        'LPG'
+      ].map(n=>
+        `<div class="average">${n}<b>Niet beschikbaar</b></div>`
+      ).join('');
+
+      $('fuelAverageSource').textContent=
+        'Landelijke gemiddelden konden niet worden opgehaald. Probeer het later opnieuw.';
+    }
+  }
+
+  function distanceKm(a,b){
+    const R=6371;
+    const dLat=(b.lat-a.lat)*Math.PI/180;
+    const dLon=(b.lon-a.lon)*Math.PI/180;
+
+    const x=Math.sin(dLat/2)**2+
+      Math.cos(a.lat*Math.PI/180)*
+      Math.cos(b.lat*Math.PI/180)*
+      Math.sin(dLon/2)**2;
+
+    return 2*R*Math.asin(Math.sqrt(x));
+  }
+
   function render(items){
     markers.clearLayers();
-    const filtered=currentTab==='fuel' && $('fuelType').value!=='all' ? items.filter(x=> $('fuelType').value==='e10' ? x.e10 : x.diesel) : items;
+
+    const filtered=currentTab==='fuel' && $('fuelType').value!=='all'
+      ?items.filter(x=>$('fuelType').value==='e10'?x.e10:x.diesel)
+      :items;
+
     const reports=readPrices();
     const cards=[];
+
     filtered.forEach(x=>{
-      const match=reports.filter(p=>p.name.toLowerCase()===x.name.toLowerCase() && p.fuel);
+      const match=reports.filter(p=>
+        p.name.toLowerCase()===x.name.toLowerCase()&&p.fuel
+      );
+
       match.forEach(p=>x.prices[p.fuel]=p);
-      const title=esc(x.name),addr=esc(x.address||x.brand||x.operator||'Adres niet bekend');
+
+      const title=esc(x.name);
+      const addr=esc(x.address||x.brand||x.operator||'Adres niet bekend');
+
       let extra='';
-      if(currentTab==='air') extra=x.free?'<span class="pill">Gratis gemeld</span>':(x.air?'<span class="pill">Luchtvoorziening gemeld</span>':'<span class="pill">Pomp niet bevestigd</span>');
-      else {
-        const e=x.prices.e10, d=x.prices.diesel;
-        extra='<div class="small muted">Euro 95: '+(e?'€ '+Number(e.price).toFixed(3)+'/L':'geen prijs bekend')+' · Diesel: '+(d?'€ '+Number(d.price).toFixed(3)+'/L':'geen prijs bekend')+'</div>';
+
+      if(currentTab==='air'){
+        const report=airStatusFor(x);
+        const state=report.status;
+
+        extra=
+          `<span class="pill state-${state}">${airLabels[state]}</span>`+
+          `${state==='paid'&&report.cost!==null?' <span class="small">€ '+Number(report.cost).toFixed(2)+'</span>':''}`+
+          `<div class="muted small">Bron: ${esc(report.source||'Gebruikersmelding')} · ${report.time?new Date(report.time).toLocaleString('nl-NL'):'geen datum'}</div>`;
+      }else{
+        const e=x.prices.e10;
+        const d=x.prices.diesel;
+
+        extra=
+          '<div class="small muted">Euro 95: '+
+          (e?'€ '+Number(e.price).toFixed(3)+'/L':'geen prijs bekend')+
+          ' · Diesel: '+
+          (d?'€ '+Number(d.price).toFixed(3)+'/L':'geen prijs bekend')+
+          '</div>';
       }
-      const m=L.marker([x.lat,x.lon]).bindPopup('<b>'+title+'</b><br>'+addr+(currentTab==='air'?'<br>'+(x.free?'Gratis gemeld':'Gratis status onbekend'):''));
+
+      const m=L.marker([x.lat,x.lon]).bindPopup(
+        '<b>'+title+'</b><br>'+addr+
+        (currentTab==='air'?'<br>'+airLabels[airStatusFor(x).status]:'')
+      );
+
       m.addTo(markers);
-      cards.push({x,html:`<article class="result"><strong>${title}</strong><span class="muted small">${addr}</span><div>${extra}</div><div class="actions"><button class="secondary" data-zoom="${x.id}">Toon op kaart</button><a class="secondary" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${x.lat}&mlon=${x.lon}#map=17/${x.lat}/${x.lon}">Route / kaart</a></div></article>`});
+
+      cards.push({
+        x,
+        html:`
+          <article class="result">
+            <strong>${title}</strong>
+            <span class="muted small">${addr}</span>
+            <div>${extra}</div>
+            <div class="actions">
+              <button class="secondary" data-zoom="${x.id}">Toon op kaart</button>
+              <a class="secondary" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${x.lat}&mlon=${x.lon}#map=17/${x.lat}/${x.lon}">Route / kaart</a>
+            </div>
+          </article>
+        `
+      });
+
       m.on('click',()=>{});
     });
+
     if(currentTab==='fuel'){
       cards.sort((a,b)=>{
         const f=$('fuelType').value==='diesel'?'diesel':'e10';
-        const pa=readPrices().filter(p=>p.name.toLowerCase()===a.x.name.toLowerCase()&&p.fuel===f).sort((x,y)=>y.time-x.time)[0]?.price;
-        const pb=readPrices().filter(p=>p.name.toLowerCase()===b.x.name.toLowerCase()&&p.fuel===f).sort((x,y)=>y.time-x.time)[0]?.price;
+
+        const pa=readPrices()
+          .filter(p=>p.name.toLowerCase()===a.x.name.toLowerCase()&&p.fuel===f)
+          .sort((x,y)=>y.time-x.time)[0]?.price;
+
+        const pb=readPrices()
+          .filter(p=>p.name.toLowerCase()===b.x.name.toLowerCase()&&p.fuel===f)
+          .sort((x,y)=>y.time-x.time)[0]?.price;
+
         return (pa??Infinity)-(pb??Infinity);
       });
     }
-    $('results').innerHTML=cards.length?cards.map(c=>c.html).join(''):'<div class="empty">Geen locaties gevonden met deze filters. Probeer een grotere reikwijdte of andere plaats.</div>';
+
+    $('results').innerHTML=cards.length
+      ?cards.map(c=>c.html).join('')
+      :'<div class="empty">Geen locaties gevonden met deze filters. Probeer een grotere reikwijdte of andere plaats.</div>';
+
     $('count').textContent=filtered.length+' locaties';
-    document.querySelectorAll('[data-zoom]').forEach(btn=>btn.addEventListener('click',()=>{const x=filtered.find(x=>String(x.id)===btn.dataset.zoom);if(x){map.setView([x.lat,x.lon],16);markers.eachLayer(m=>{const p=m.getLatLng();if(p.lat===x.lat&&p.lng===x.lon)m.openPopup()})}}));
-    if(filtered.length){const group=L.featureGroup(markers.getLayers());map.fitBounds(group.getBounds().pad(.12),{maxZoom:13})}
+
+    document.querySelectorAll('[data-zoom]').forEach(btn=>
+      btn.addEventListener('click',()=>{
+        const x=filtered.find(x=>String(x.id)===btn.dataset.zoom);
+
+        if(x){
+          map.setView([x.lat,x.lon],16);
+
+          markers.eachLayer(m=>{
+            const p=m.getLatLng();
+
+            if(p.lat===x.lat&&p.lng===x.lon){
+              m.openPopup();
+            }
+          });
+        }
+      })
+    );
+
+    if(filtered.length){
+      const group=L.featureGroup(markers.getLayers());
+      map.fitBounds(group.getBounds().pad(.12),{maxZoom:13});
+    }
   }
+
   async function search(){
-    const btn=$('searchBtn');btn.disabled=true;status('Plaats zoeken en locaties ophalen…');
+    const btn=$('searchBtn');
+    btn.disabled=true;
+    status('Plaats zoeken en locaties ophalen…');
+
     try{
-      const p=await geocode($('place').value.trim());center={lat:p.lat,lon:p.lon};
-      const km=Number($('radius').value);map.setView([p.lat,p.lon],Math.max(7,Math.min(13,13-Math.log2(km/5))));
-      const data=await fetchOverpass(p.lat,p.lon,km*1000,currentTab);
+      const p=await geocode($('place').value.trim());
+      center={lat:p.lat,lon:p.lon};
+
+      const km=Number($('radius').value);
+
+      map.setView(
+        [p.lat,p.lon],
+        Math.max(7,Math.min(13,13-Math.log2(km/5)))
+      );
+
+      const data=await fetchOverpass(
+        p.lat,p.lon,km*1000,currentTab
+      );
+
       lastFeatures=normalize(data,currentTab);
+
       render(lastFeatures);
+
       status(`${lastFeatures.length} locaties gevonden binnen ${km} km van ${p.label}.`);
-    }catch(e){status(e.message||'Er ging iets mis. Probeer het later opnieuw.')}
-    finally{btn.disabled=false}
+
+    }catch(e){
+      status(e.message||'Er ging iets mis. Probeer het later opnieuw.');
+    }finally{
+      btn.disabled=false;
+    }
   }
+
   $('searchBtn').addEventListener('click',search);
-  $('place').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+
+  $('place').addEventListener('keydown',e=>{
+    if(e.key==='Enter')search();
+  });
+
   $('fuelType').addEventListener('change',()=>render(lastFeatures));
-  $('resetBtn').addEventListener('click',()=>{$('place').value='Drogteropslagen';$('radius').value='15';search()});
+
+  $('resetBtn').addEventListener('click',()=>{
+    $('place').value='Drogteropslagen';
+    $('radius').value='15';
+    search();
+  });
+
   $('locateBtn').addEventListener('click',()=>{
-    if(!navigator.geolocation){status('Locatiebepaling wordt niet ondersteund door deze browser.');return}
+    if(!navigator.geolocation){
+      status('Locatiebepaling wordt niet ondersteund door deze browser.');
+      return;
+    }
+
     status('Je locatie opvragen…');
+
     navigator.geolocation.getCurrentPosition(async pos=>{
-      center={lat:pos.coords.latitude,lon:pos.coords.longitude};
-      try{const data=await fetchOverpass(center.lat,center.lon,Number($('radius').value)*1000,currentTab);lastFeatures=normalize(data,currentTab);render(lastFeatures);status(`${lastFeatures.length} locaties gevonden rond jouw locatie.`)}
-      catch(e){status(e.message)}
-    },()=>status('Geen toestemming of geen locatie beschikbaar.'),{enableHighAccuracy:true,timeout:12000});
+      center={
+        lat:pos.coords.latitude,
+        lon:pos.coords.longitude
+      };
+
+      try{
+        const data=await fetchOverpass(
+          center.lat,
+          center.lon,
+          Number($('radius').value)*1000,
+          currentTab
+        );
+
+        lastFeatures=normalize(data,currentTab);
+        render(lastFeatures);
+
+        status(`${lastFeatures.length} locaties gevonden rond jouw locatie.`);
+
+      }catch(e){
+        status(e.message);
+      }
+
+    },()=>{
+      status('Geen toestemming of geen locatie beschikbaar.');
+    },{
+      enableHighAccuracy:true,
+      timeout:12000
+    });
   });
+
+  $('saveAirReport').addEventListener('click',()=>{
+    const name=$('airStation').value.trim();
+    const state=$('airStatus').value;
+
+    const raw=$('airCost').value.trim();
+    const cost=raw===''?null:Number(raw);
+
+    if(!name){
+      status('Vul de naam van het tankstation of de locatie in.');
+      return;
+    }
+
+    if(state==='paid'&&raw!==''&&(!Number.isFinite(cost)||cost<0)){
+      status('Vul een geldig bedrag in.');
+      return;
+    }
+
+    const reports=readAirReports().filter(
+      r=>r.name.toLowerCase()!==name.toLowerCase()
+    );
+
+    reports.push({
+      name,
+      status:state,
+      cost,
+      time:Date.now()
+    });
+
+    localStorage.setItem(
+      airKey,
+      JSON.stringify(reports.slice(-500))
+    );
+
+    $('airStation').value='';
+    $('airCost').value='';
+
+    showAirReports();
+
+    if(currentTab==='air'&&lastFeatures.length){
+      render(lastFeatures);
+    }
+
+    status('Statusmelding opgeslagen op dit apparaat. Niet gedeeld met andere bezoekers.');
+  });
+
   $('savePrice').addEventListener('click',()=>{
-    const name=$('stationName').value.trim(),fuel=$('stationFuel').value,price=Number($('stationPrice').value);
-    if(!name||!Number.isFinite(price)||price<.5||price>5){status('Vul een tankstation en een geldige literprijs in.');return}
-    const reports=readPrices();reports.push({name,fuel,price,time:Date.now()});localStorage.setItem(priceKey,JSON.stringify(reports.slice(-500)));
-    $('stationName').value='';$('stationPrice').value='';status('Prijs opgeslagen in deze browser. Deze melding is nog niet gedeeld met andere bezoekers.');
-    if(currentTab==='fuel')render(lastFeatures);
+    const name=$('stationName').value.trim();
+    const fuel=$('stationFuel').value;
+    const price=Number($('stationPrice').value);
+
+    if(!name||!Number.isFinite(price)||price<.5||price>5){
+      status('Vul een tankstation en een geldige literprijs in.');
+      return;
+    }
+
+    const reports=readPrices();
+
+    reports.push({
+      name,
+      fuel,
+      price,
+      time:Date.now()
+    });
+
+    localStorage.setItem(
+      priceKey,
+      JSON.stringify(reports.slice(-500))
+    );
+
+    $('stationName').value='';
+    $('stationPrice').value='';
+
+    status('Prijs opgeslagen in deze browser. Deze melding is nog niet gedeeld met andere bezoekers.');
+
+    if(currentTab==='fuel'){
+      render(lastFeatures);
+    }
   });
+
   // Initial map query around the default search location
+  showAirReports();
+  loadFuelAverages();
   search();
+
 })();
 </script>
 </body>
